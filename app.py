@@ -43,7 +43,7 @@ def main():
     while True:
         print("\n1. 공부 시간으로 점수 예측")
         print("2. 두 학생의 점수 비교")
-        print("3. 공부 시간을 늘렸을 때 점수 변화 확인")
+        print("3. 공부 시간별 예상 점수 확인")
         print("4. 종료")
 
         choice = input("기능 선택: ").strip()
@@ -68,13 +68,13 @@ def main():
                 print("두 학생의 예상 점수가 같습니다.")
 
         elif choice == "3":
-            current_hours = get_study_hours("현재 공부 시간(시간): ")
-            changed_hours = get_study_hours("늘린 공부 시간(시간): ")
-            before = predict_score(model, current_hours)
-            after = predict_score(model, changed_hours)
-            print("변경 전 예상 점수:", before)
-            print("변경 후 예상 점수:", after)
-            print("예상 점수 변화:", round(after - before, 2))
+            predictions = pd.DataFrame(
+                {
+                    "공부 시간(시간)": range(1, 11),
+                    "예상 시험 점수": [predict_score(model, hours) for hours in range(1, 11)],
+                }
+            )
+            print(predictions.to_string(index=False))
 
         elif choice == "4":
             print("프로그램을 종료합니다.")
