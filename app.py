@@ -1,6 +1,12 @@
 import joblib
+import os
 import pandas as pd
 
+
+# NumPy와 BLAS 라이브러리가 불필요한 많은 스레드를 만들지 않도록 시작 전에 설정합니다.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 MODEL_PATH = "model.joblib"
 
